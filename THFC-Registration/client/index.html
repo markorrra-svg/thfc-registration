@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THFC — Early Years Homeschooling Registration</title>
+<meta name="description" content="Register for the THFC Early Years Homeschooling session — From Confused To Confident Foundations.">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Hidden SVG filter for liquid-glass edge distortion, used by .glass-card / buttons -->
+<svg class="glass-defs" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="liquid-glass" x="-20%" y="-20%" width="140%" height="140%" colorInterpolationFilters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.01 0.015" numOctaves="2" seed="7" result="noise"/>
+      <feGaussianBlur in="noise" stdDeviation="3" result="softNoise"/>
+      <feDisplacementMap in="SourceGraphic" in2="softNoise" scale="8" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
+
+<!-- Animated background scene -->
+<div class="bg-scene" aria-hidden="true">
+  <div class="bg-photo" id="bgPhoto"></div>
+  <div class="bg-rays"></div>
+  <div class="bg-clouds"></div>
+  <div class="bg-particles" id="bgParticles"></div>
+  <div class="bg-vignette"></div>
+</div>
+
+<main class="page">
+
+  <!-- ============ HERO ============ -->
+  <header class="hero">
+    <span class="eyebrow">THFC · Learn. Grow. Thrive.</span>
+    <div class="hero-logo-wrap">
+      <img src="assets/logo.png" alt="THFC — The Homeschoolers Family Club logo">
+    </div>
+    <h1>Early Years Homeschooling<br>Registration</h1>
+    <p class="subtitle">"From Confused To Confident Foundations"</p>
+  </header>
+
+  <!-- ============ FORM ============ -->
+  <form id="registrationForm" novalidate autocomplete="off">
+
+    <!-- Parent details -->
+    <section class="glass-card">
+      <h2 class="card-title"><span class="num">1</span>Parent Details</h2>
+      <p class="card-desc">Tell us a little about yourself so we can personalize your session.</p>
+
+      <div class="field" data-field="parentName">
+        <label for="parentName">Parent Name</label>
+        <input class="input" id="parentName" name="parentName" type="text" placeholder="e.g. Ayesha Khan" required aria-required="true">
+        <div class="error-msg" role="alert"></div>
+      </div>
+
+      <div class="field" data-field="city">
+        <label for="city">City</label>
+        <input class="input" id="city" name="city" type="text" placeholder="e.g. Karachi" required aria-required="true">
+        <div class="error-msg" role="alert"></div>
+      </div>
+
+      <div class="field" data-field="country">
+        <label for="country">Country</label>
+        <input class="input" id="country" name="country" type="text" placeholder="e.g. Pakistan" required aria-required="true">
+        <div class="error-msg" role="alert"></div>
+      </div>
+
+      <div class="field" data-field="whatsapp">
+        <label for="whatsapp">WhatsApp Number</label>
+        <input class="input" id="whatsapp" name="whatsapp" type="tel" placeholder="e.g. 03XX XXXXXXX" required aria-required="true">
+        <div class="error-msg" role="alert"></div>
+      </div>
+
+      <div class="field" data-field="email">
+        <label for="email">Email Address</label>
+        <input class="input" id="email" name="email" type="email" placeholder="e.g. you@example.com" required aria-required="true">
+        <div class="error-msg" role="alert"></div>
+      </div>
+
+      <div class="field" data-field="language">
+        <label id="langLabel">Preferred Language</label>
+        <div class="radio-group" role="radiogroup" aria-labelledby="langLabel">
+          <label class="radio-pill">
+            <input type="radio" name="language" value="English" required>
+            <span>English</span>
+          </label>
+          <label class="radio-pill">
+            <input type="radio" name="language" value="Urdu">
+            <span>Urdu</span>
+          </label>
+        </div>
+        <div class="error-msg" role="alert"></div>
+      </div>
+    </section>
+
+    <!-- Children -->
+    <section class="glass-card">
+      <h2 class="card-title"><span class="num">2</span>Your Children</h2>
+      <p class="card-desc">Add each child who will be part of your homeschooling journey.</p>
+
+      <div id="childrenList"></div>
+
+      <button type="button" class="add-child-btn" id="addChildBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        Add Another Child
+      </button>
+      <div class="error-msg" id="childrenError" role="alert" style="margin-top:12px;"></div>
+    </section>
+
+    <!-- Reflections about motherhood & homeschooling -->
+    <section class="glass-card">
+      <h2 class="card-title"><span class="num">3</span>A Little About Your Journey</h2>
+      <p class="card-desc">Share openly — this helps us tailor the session to real challenges families face.</p>
+
+      <div class="field" data-field="motherChallenge">
+        <label for="motherChallenge">Biggest challenge as a mother</label>
+        <textarea class="textarea" id="motherChallenge" name="motherChallenge" required aria-required="true" placeholder="Share what feels hardest right now..."></textarea>
+        <div class="error-msg" role="alert"></div>
+      </div>
+
+      <div class="field" data-field="homeschoolChallenge">
+        <label for="homeschoolChallenge">Biggest challenge as a homeschooler</label>
+        <textarea class="textarea" id="homeschoolChallenge" name="homeschoolChallenge" required aria-required="true" placeholder="What makes homeschooling difficult for you?"></textarea>
+        <div class="error-msg" role="alert"></div>
+      </div>
+
+      <div class="field" data-field="fears">
+        <label for="fears">Biggest fears regarding your children</label>
+        <textarea class="textarea" id="fears" name="fears" required aria-required="true" placeholder="What worries you most about their growth?"></textarea>
+        <div class="error-msg" role="alert"></div>
+      </div>
+    </section>
+
+    <!-- Ask me anything -->
+    <section class="glass-card">
+      <h2 class="card-title"><span class="num">4</span>Ask Me Anything</h2>
+      <p class="card-desc">Have questions for the facilitator? Leave up to three below.</p>
+
+      <div class="field" data-field="question1">
+        <label for="question1">Question 1</label>
+        <input class="input" id="question1" name="question1" type="text" placeholder="Your first question">
+        <div class="error-msg" role="alert"></div>
+      </div>
+      <div class="field" data-field="question2">
+        <label for="question2">Question 2 <span class="opt">(optional)</span></label>
+        <input class="input" id="question2" name="question2" type="text" placeholder="Your second question">
+      </div>
+      <div class="field" data-field="question3">
+        <label for="question3">Question 3 <span class="opt">(optional)</span></label>
+        <input class="input" id="question3" name="question3" type="text" placeholder="Your third question">
+      </div>
+    </section>
+
+    <!-- Expectations & self reflection -->
+    <section class="glass-card">
+      <h2 class="card-title"><span class="num">5</span>Expectations & Self-Reflection</h2>
+
+      <div class="field" data-field="sessionExpectations">
+        <label for="sessionExpectations">What do you expect from this session?</label>
+        <textarea class="textarea" id="sessionExpectations" name="sessionExpectations" required aria-required="true" placeholder="What would make this session valuable for you?"></textarea>
+        <div class="error-msg" role="alert"></div>
+      </div>
+
+      <div class="field" data-field="weakness">
+        <label for="weakness">Biggest weakness</label>
+        <textarea class="textarea" id="weakness" name="weakness" required aria-required="true" placeholder="An honest reflection..."></textarea>
+        <div class="error-msg" role="alert"></div>
+      </div>
+
+      <div class="field" data-field="strength">
+        <label for="strength">Biggest strength</label>
+        <textarea class="textarea" id="strength" name="strength" required aria-required="true" placeholder="What are you proud of?"></textarea>
+        <div class="error-msg" role="alert"></div>
+      </div>
+    </section>
+
+    <!-- Per-child strengths & expectations (auto-generated by JS) -->
+    <section class="glass-card" id="childReflectionsCard" style="display:none;">
+      <h2 class="card-title"><span class="num">6</span>Reflecting on Each Child</h2>
+      <p class="card-desc">For children under 3, share 3 strengths. For children 3 or older, share 5 strengths — plus your expectations for them.</p>
+      <div id="childReflectionsList"></div>
+    </section>
+
+    <!-- Payment -->
+    <section class="glass-card">
+      <h2 class="card-title"><span class="num">7</span>Registration Fee</h2>
+
+      <div class="pay-fee">
+        <span class="amount">Rs. 2,000</span>
+        <span class="label">/ registration</span>
+      </div>
+
+      <div class="pay-methods">
+        <div class="pay-method">
+          <h4>📱 Easypaisa</h4>
+          <div class="pay-row">
+            <div><span class="lbl">Account Name</span><span class="val">Nida Nazeer</span></div>
+          </div>
+          <div class="pay-row">
+            <div><span class="lbl">Number</span><span class="val" id="easypaisaNum">03333207165</span></div>
+            <button type="button" class="copy-btn" data-copy="03333207165" aria-label="Copy Easypaisa number">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="pay-method">
+          <h4>🏦 Bank Transfer</h4>
+          <div class="pay-row">
+            <div><span class="lbl">Account Title</span><span class="val">Nida Nazir</span></div>
+          </div>
+          <div class="pay-row">
+            <div><span class="lbl">Bank</span><span class="val">Bank Al Habib</span></div>
+          </div>
+          <div class="pay-row">
+            <div><span class="lbl">IBAN</span><span class="val" id="ibanNum">PK18BAHL1365182501645605</span></div>
+            <button type="button" class="copy-btn" data-copy="PK18BAHL1365182501645605" aria-label="Copy IBAN">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Receipt upload -->
+    <section class="glass-card">
+      <h2 class="card-title"><span class="num">8</span>Upload Payment Receipt</h2>
+      <p class="card-desc">Accepted formats: JPG, PNG, JPEG, PDF — maximum size 10 MB.</p>
+
+      <div class="upload-zone" id="uploadZone" tabindex="0" role="button" aria-label="Upload receipt, click or drag a file here">
+        <div class="icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M12 4l-4 4M12 4l4 4"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+        </div>
+        <p><span class="browse">Browse a file</span> or drag and drop it here</p>
+        <p class="hint">JPG, PNG, JPEG or PDF · up to 10 MB</p>
+        <input type="file" id="fileInput" name="receipt" accept=".jpg,.jpeg,.png,.pdf" class="sr-only" aria-hidden="true">
+      </div>
+      <div class="error-msg" id="fileError" role="alert" style="margin-top:10px;"></div>
+
+      <div class="upload-preview" id="uploadPreview">
+        <div class="file-icon" id="previewIcon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+        </div>
+        <div class="meta">
+          <div class="fname" id="previewName"></div>
+          <div class="fsize" id="previewSize"></div>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        </div>
+        <button type="button" class="remove-file" id="removeFileBtn" aria-label="Remove file">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Submit -->
+    <section class="glass-card" style="text-align:center;">
+      <button type="submit" class="btn btn-primary" id="submitBtn">
+        <span id="submitLabel">Submit Registration</span>
+        <svg id="submitSpinner" width="20" height="20" viewBox="0 0 24 24" fill="none" style="display:none;">
+          <circle cx="12" cy="12" r="9" stroke="rgba(255,255,255,0.35)" stroke-width="3"/>
+          <path d="M21 12a9 9 0 0 0-9-9" stroke="#fff" stroke-width="3" stroke-linecap="round">
+            <animateTransform attributeName="transform" type="rotate" from="0 12 12" to="360 12 12" dur="0.8s" repeatCount="indefinite"/>
+          </path>
+        </svg>
+      </button>
+    </section>
+
+    <!-- Success -->
+    <section class="glass-card success-panel" id="successPanel">
+      <div class="success-check">
+        <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+      </div>
+      <h2>You're Registered!</h2>
+      <p>Thank you for registering for the Early Years Homeschooling session. We've received your details and receipt — see you soon on the journey from confused to confident foundations.</p>
+    </section>
+
+  </form>
+
+  <footer class="footer">
+    <p>© 2026 The Homeschoolers Family Club (THFCLUB). Learn. Grow. Thrive.</p>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Templates used by JS -->
+<template id="childRowTemplate">
+  <div class="child-row" data-child-row>
+    <div class="field" style="margin-bottom:0;" data-field="childName">
+      <label class="sr-only">Child Name</label>
+      <input class="input" type="text" data-role="childName" placeholder="Child's name" required>
+      <div class="error-msg" role="alert"></div>
+    </div>
+    <div class="field" style="margin-bottom:0;" data-field="childAge">
+      <label class="sr-only">Age</label>
+      <input class="input" type="number" min="0" max="18" data-role="childAge" placeholder="Age" required>
+      <div class="error-msg" role="alert"></div>
+    </div>
+    <button type="button" class="remove-child" data-role="removeChild" aria-label="Remove this child">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+</template>
+
+<script src="js/app.js"></script>
+</body>
+</html>
